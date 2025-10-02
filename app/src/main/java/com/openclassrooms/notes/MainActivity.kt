@@ -2,13 +2,14 @@ package com.openclassrooms.notes
 
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
-import androidx.lifecycle.lifecycleScope
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import com.openclassrooms.notes.data.repository.NotesRepository
 import com.openclassrooms.notes.databinding.ActivityMainBinding
-import com.openclassrooms.notes.repository.NotesRepository
-import com.openclassrooms.notes.widget.NoteItemDecoration
-import com.openclassrooms.notes.widget.NotesAdapter
-import kotlinx.coroutines.launch
+import com.openclassrooms.notes.ui.NoteItemDecoration
+import com.openclassrooms.notes.ui.viewModel.NoteViewModel
+import com.openclassrooms.notes.ui.NotesAdapter
+import com.openclassrooms.notes.ui.viewModel.NoteViewModelFactory
+import androidx.activity.viewModels
 
 /**
  * The main activity for the app.
@@ -20,9 +21,13 @@ class MainActivity : AppCompatActivity() {
      */
     private lateinit var binding: ActivityMainBinding
 
+    private val repository: NotesRepository by lazy { NotesRepository() }
+    private val viewModel: NoteViewModel by viewModels {
+        NoteViewModelFactory(repository)
+    }
+
     private val notesAdapter = NotesAdapter(emptyList())
 
-    private val notesRepository = NotesRepository()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -36,15 +41,14 @@ class MainActivity : AppCompatActivity() {
     }
 
     /**
-     * Collects notes from the repository and updates the adapter.
+     * Observe note from the viewModel and updates the adapter.
      */
-    private fun collectNotes() {
-        lifecycleScope.launch {
-            notesRepository.notes.collect {
-                notesAdapter.updateNotes(it)
-            }
-        }
+    fun collectNotes() {
+        viewModel.notes.observe(this){ notes ->
+            notesAdapter.updateNotes(notes)}
     }
+
+
 
     /**
      * Initializes the FAB button.
