@@ -1,30 +1,30 @@
 package com.openclassrooms.notes
 
 import android.os.Bundle
-import androidx.appcompat.app.AppCompatActivity
+import androidx.activity.ComponentActivity
+import org.koin.androidx.viewmodel.ext.android.viewModel
+
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
-import com.openclassrooms.notes.data.repository.NotesRepository
+
 import com.openclassrooms.notes.databinding.ActivityMainBinding
 import com.openclassrooms.notes.ui.NoteItemDecoration
 import com.openclassrooms.notes.ui.viewModel.NoteViewModel
 import com.openclassrooms.notes.ui.NotesAdapter
-import com.openclassrooms.notes.ui.viewModel.NoteViewModelFactory
-import androidx.activity.viewModels
+
+
 
 /**
  * The main activity for the app.
  */
-class MainActivity : AppCompatActivity() {
+class MainActivity : ComponentActivity() {
+
 
     /**
      * The binding for the main layout.
      */
     private lateinit var binding: ActivityMainBinding
 
-    private val repository: NotesRepository by lazy { NotesRepository() }
-    private val viewModel: NoteViewModel by viewModels {
-        NoteViewModelFactory(repository)
-    }
+    private val viewModel: NoteViewModel by viewModel()
 
     private val notesAdapter = NotesAdapter(emptyList())
 

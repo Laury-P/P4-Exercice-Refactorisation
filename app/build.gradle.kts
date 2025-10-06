@@ -41,6 +41,9 @@ android {
 }
 
 dependencies {
+    //koin
+    implementation("io.insert-koin:koin-android:3.5.6")
+
 
     // AndroidX LifeCycle (viewModel, liveData)
     implementation("androidx.lifecycle:lifecycle-viewmodel-ktx:2.5.1")
