@@ -9,12 +9,7 @@ import kotlinx.coroutines.flow.flow
 /**
  * Repository class for the notes.
  */
-class NotesRepository {
-
-    /**
-     * The API service for interacting with notes.
-     */
-    private val notesApiService: NotesApiService = LocalNotesApiService()
+class NotesRepository (private val notesApiService: NotesApiService = LocalNotesApiService()){
 
     /**
      * A flow that emits a list of all notes.
